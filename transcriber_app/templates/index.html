@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faster Whisper Transcriber</title>
+    <link rel="stylesheet" href="/static/app.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar">
+        <h1>Faster Whisper Transcriber</h1>
+        <div class="actions">
+          <button id="startBtn">Start</button>
+          <button id="stopBtn" class="secondary" disabled>Stop</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <label>Audio file
+          <div class="path-row">
+            <input id="audioPath" value="{{ default_audio_dir }}" placeholder="Select or paste an audio file path">
+            <button data-browse="audioPath" data-mode="file">Browse</button>
+          </div>
+        </label>
+        <label>Model path or model name
+          <div class="path-row">
+            <input id="modelPath" value="{{ default_model_dir }}" placeholder="Local model folder or model name">
+            <button data-browse="modelPath" data-mode="dir">Browse</button>
+          </div>
+        </label>
+        <label>Output transcript path
+          <div class="path-row">
+            <input id="outputPath" value="{{ default_output_dir }}\\transcript.txt" placeholder="Choose where to save the transcript">
+            <button data-browse="outputPath" data-mode="save">Browse</button>
+          </div>
+        </label>
+        <label>Language
+          <input id="language" value="bn">
+        </label>
+      </section>
+
+      <section class="metrics">
+        <div><span>Status</span><strong id="status">Idle</strong></div>
+        <div><span>Elapsed</span><strong id="elapsed">00:00</strong></div>
+        <div><span>Remaining</span><strong id="eta">--:--</strong></div>
+        <div><span>Audio</span><strong id="audioProgress">00:00 / --:--</strong></div>
+      </section>
+      <div class="bar"><div id="barFill"></div></div>
+
+      <section class="output">
+        <div class="output-head">
+          <h2>Live transcript</h2>
+          <button id="clearBtn" class="secondary">Clear</button>
+        </div>
+        <pre id="transcript"></pre>
+      </section>
+    </main>
+
+    <dialog id="browserDialog">
+      <div class="dialog-head">
+        <strong>Select path</strong>
+        <button id="closeBrowser" class="secondary">Close</button>
+      </div>
+      <div class="browser-nav">
+        <button id="upBtn" class="secondary">Up</button>
+        <input id="browserPath">
+        <button id="goBtn" class="secondary">Go</button>
+      </div>
+      <div id="browserList" class="browser-list"></div>
+      <div class="dialog-foot">
+        <input id="saveName" placeholder="output filename.txt">
+        <button id="chooseBtn">Choose</button>
+      </div>
+    </dialog>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
